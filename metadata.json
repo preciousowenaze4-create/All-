@@ -1,0 +1,6 @@
+{
+  "name": "@vibe/engine",
+  "description": "Browser game engine on Three.js/WebGL2 with physics, render pipeline, animation, audio, UI, and interactive sample worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

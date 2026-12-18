@@ -1,0 +1,133 @@
+{
+  "name": "@vibe/engine",
+  "version": "1.3.0",
+  "description": "Browser game engine on Three.js/WebGL2: fixed-step core with services and a CPU/GPU profiler, deterministic pure-JS physics (query hub, vehicle and character controllers, unified XPBD rigid bodies / joints / cloth / ropes / soft bodies / buoyancy / fracture), a measured render pipeline (forward MSAA or G-buffer + TAA, clustered lights, cascaded shadows, SSR, volumetrics, water, motion blur, depth of field, LUTs, GPU particles), animation with IK and ragdolls, input, camera rigs, synth audio, DOM UI widgets and data-driven city worlds (OpenStreetMap + terrain, traffic AI)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrandeisPatrick/web-engine.git"
+  },
+  "homepage": "https://github.com/BrandeisPatrick/web-engine#readme",
+  "bugs": {
+    "url": "https://github.com/BrandeisPatrick/web-engine/issues"
+  },
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./core": {
+      "types": "./types/core/index.d.ts",
+      "default": "./src/core/index.js"
+    },
+    "./physics": {
+      "types": "./types/physics/index.d.ts",
+      "default": "./src/physics/index.js"
+    },
+    "./render": {
+      "types": "./types/render/index.d.ts",
+      "default": "./src/render/index.js"
+    },
+    "./anim": {
+      "types": "./types/anim/index.d.ts",
+      "default": "./src/anim/index.js"
+    },
+    "./input": {
+      "types": "./types/input/index.d.ts",
+      "default": "./src/input/index.js"
+    },
+    "./camera": {
+      "types": "./types/camera/index.d.ts",
+      "default": "./src/camera/index.js"
+    },
+    "./audio": {
+      "types": "./types/audio/index.d.ts",
+      "default": "./src/audio/index.js"
+    },
+    "./ui": {
+      "types": "./types/ui/index.d.ts",
+      "default": "./src/ui/index.js"
+    },
+    "./world": {
+      "types": "./types/world/index.d.ts",
+      "default": "./src/world/index.js"
+    },
+    "./tools/*": "./tools/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "tools",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "AGENTS.md",
+    "ENGINE.md",
+    "docs/HOWTO.md",
+    "docs/ASSETS.md",
+    "samples/starter-walk",
+    "samples/starter-drive"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build && vite build --mode extras",
+    "build:pages": "BASE_PATH=/web-engine/ vite build && BASE_PATH=/web-engine/ vite build --mode extras",
+    "deploy": "npm run build:pages && node tools/deploy-pages.mjs",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "lint": "npm run types:check",
+    "test": "node test/all.mjs",
+    "check": "node test/check.mjs",
+    "check:full": "node test/check.mjs full",
+    "pack:check": "npm pack --dry-run",
+    "types": "tsc -p tsconfig.types.json",
+    "smoke": "node test/browser/smoke.mjs",
+    "catalog": "node tools/catalog-assets.mjs",
+    "catalog:thumbs": "node tools/render-asset-thumbs.mjs",
+    "bench": "node test/browser/bench.mjs",
+    "perf": "node test/browser/perf.mjs",
+    "prepack": "npm run types",
+    "types:check": "npm run types && tsc -p test/types"
+  },
+  "keywords": [
+    "game-engine",
+    "threejs",
+    "webgl2",
+    "browser",
+    "physics",
+    "xpbd",
+    "rigid-body",
+    "cloth",
+    "soft-body",
+    "ragdoll",
+    "deferred",
+    "taa",
+    "clustered-lighting",
+    "procedural",
+    "openstreetmap",
+    "driving",
+    "character-controller"
+  ],
+  "peerDependencies": {
+    "three": ">=0.170"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "jpeg-js": "^0.4.4",
+    "ktx-parse": "^2.0.0",
+    "ktx2-encoder": "^0.6.0",
+    "playwright": "^1.56.1",
+    "three": "^0.180.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "license": "MIT"
+}
